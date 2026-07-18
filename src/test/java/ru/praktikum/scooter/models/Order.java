@@ -19,7 +19,7 @@ public class Order {
         this.rentTime = rentTime;
         this.color = color;
     }
-    // Сгенерируй все геттеры и сеттеры (Code -> Generate -> Getters and Setters)
+
     public String getFirstName() { return firstName; }
     public void setFirstName(String firstName) { this.firstName = firstName; }
     public String getLastName() { return lastName; }
