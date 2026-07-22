@@ -4,6 +4,7 @@ import io.qameta.allure.Description;
 import io.qameta.allure.Epic;
 import io.qameta.allure.Feature;
 import io.qameta.allure.Story;
+import org.apache.http.HttpStatus;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
@@ -69,12 +70,22 @@ public class LoginCourierTest {
     }
 
     @Test
-    @Story("Авторизация с неверными данными")
-    @Description("Проверка ошибки при вводе несуществующего пользователя")
-    public void loginWithNonExistentUser_returnsNotFound() {
-        CourierCredentials fakeCreds = new CourierCredentials("fakeLogin", "fakePassword");
-        loginCourier(fakeCreds)
-                .statusCode(404)
+    @Story("Авторизация с неверным логином")
+    @Description("Проверка ошибки при вводе несуществующего логина")
+    public void loginWithWrongLoginReturnsNotFound() {
+        CourierCredentials fakeLoginCreds = new CourierCredentials("fake_login_123", validCourier.getPassword());
+        loginCourier(fakeLoginCreds)
+                .statusCode(HttpStatus.SC_NOT_FOUND)
+                .body("message", containsString("Учетная запись не найдена"));
+    }
+
+    @Test
+    @Story("Авторизация с неверным паролем")
+    @Description("Проверка ошибки при вводе неправильного пароля")
+    public void loginWithWrongPasswordReturnsNotFound() {
+        CourierCredentials wrongPasswordCreds = new CourierCredentials(validCourier.getLogin(), "wrong_password_123");
+        loginCourier(wrongPasswordCreds)
+                .statusCode(HttpStatus.SC_NOT_FOUND)
                 .body("message", containsString("Учетная запись не найдена"));
     }
 }

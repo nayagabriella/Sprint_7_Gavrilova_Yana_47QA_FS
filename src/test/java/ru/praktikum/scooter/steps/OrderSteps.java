@@ -3,41 +3,38 @@ package ru.praktikum.scooter.steps;
 import io.qameta.allure.Step;
 import io.restassured.response.ValidatableResponse;
 import ru.praktikum.scooter.models.Order;
+import ru.praktikum.scooter.utils.ApiConfig;
+import ru.praktikum.scooter.utils.Endpoints;
 import static io.restassured.RestAssured.given;
 
 public class OrderSteps {
-    private static final String BASE_URL = "https://qa-scooter.praktikum-services.ru";
 
     @Step("Создание заказа")
     public static ValidatableResponse createOrder(Order order) {
         return given()
-                .spec(getRequestSpec())
+                .spec(ApiConfig.getRequestSpec())
                 .body(order)
                 .when()
-                .post("/api/v1/orders")
+                .post(Endpoints.CREATE_ORDER)
                 .then();
     }
 
     @Step("Получение списка заказов")
     public static ValidatableResponse getOrderList() {
         return given()
-                .spec(getRequestSpec())
+                .spec(ApiConfig.getRequestSpec())
                 .when()
-                .get("/api/v1/orders")
+                .get(Endpoints.GET_ORDERS)
                 .then();
     }
 
     @Step("Отмена заказа")
     public static ValidatableResponse cancelOrder(Integer track) {
         return given()
-                .spec(getRequestSpec())
+                .spec(ApiConfig.getRequestSpec())
                 .body("{\"track\": " + track + "}")
                 .when()
-                .put("/api/v1/orders/cancel")
+                .put(Endpoints.CANCEL_ORDER)
                 .then();
-    }
-
-    private static io.restassured.specification.RequestSpecification getRequestSpec() {
-        return given().baseUri(BASE_URL).header("Content-Type", "application/json");
     }
 }

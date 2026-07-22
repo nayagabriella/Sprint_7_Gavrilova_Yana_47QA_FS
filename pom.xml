@@ -51,6 +51,19 @@
             <artifactId>allure-rest-assured</artifactId>
             <version>${allure.version}</version>
         </dependency>
+        <!-- Lombok для генерации геттеров/сеттеров -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.30</version>
+            <scope>provided</scope>
+        </dependency>
+        <!-- HTTP Core для констант статусов (SC_CREATED, SC_BAD_REQUEST и т.д.) -->
+        <dependency>
+            <groupId>org.apache.httpcomponents</groupId>
+            <artifactId>httpcore</artifactId>
+            <version>4.4.16</version>
+        </dependency>
     </dependencies>
 
     <build>
@@ -62,9 +75,9 @@
                 <version>3.0.0-M5</version>
                 <configuration>
                     <testFailureIgnore>false</testFailureIgnore>
-                    <!-- Путь к aspectjweaver (твой безопасный путь) -->
+                    <!-- Путь к aspectjweaver -->
                     <argLine>-javaagent:"${safe.maven.repo}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"</argLine>
-                    <!-- ВАЖНО: Этот блок включает генерацию отчетов Allure -->
+                    <!-- Этот блок включает генерацию отчетов Allure -->
                     <properties>
                         <property>
                             <name>listener</name>
